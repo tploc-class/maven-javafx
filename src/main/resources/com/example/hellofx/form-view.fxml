@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<!-- Layout: List on left, form with 2 label/textfield pairs on right -->
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+    fx:controller="com.example.hellofx.FormViewController" spacing="16">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16" />
+    </padding>
+    <children>
+        <VBox spacing="8" HBox.hgrow="NEVER">
+            <children>
+                <Label text="Items" />
+                <ListView fx:id="itemList" prefWidth="150" prefHeight="240" />
+            </children>
+        </VBox>
+        <VBox spacing="12" HBox.hgrow="ALWAYS">
+            <children>
+                <GridPane hgap="8" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" minWidth="80" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="30" />
+                        <RowConstraints minHeight="30" />
+                    </rowConstraints>
+                    <children>
+                        <Label text="First Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                        <TextField fx:id="firstNameField" promptText="Enter first name" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                        <Label text="Last Name:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                        <TextField fx:id="lastNameField" promptText="Enter last name" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                    </children>
+                </GridPane>
+                <Button text="Submit" fx:id="submitButton" onAction="#onSubmitClick" />
+            </children>
+        </VBox>
+    </children>
+</HBox>
